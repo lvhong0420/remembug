@@ -39,11 +39,13 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Typecheck
-        run: pnpm typecheck
-
+      # Build before typecheck so project-reference .d.ts artifacts are
+      # available when `tsc --noEmit` resolves cross-package imports.
       - name: Build
         run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
 
       - name: Test
         run: pnpm test
