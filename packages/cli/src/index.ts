@@ -6,6 +6,7 @@ import { registerDaemon } from './commands/daemon.js';
 import { registerSearch } from './commands/search.js';
 import { registerReview } from './commands/review.js';
 import { registerTeam } from './commands/team.js';
+import { registerUninstall } from './commands/uninstall.js';
 
 const program = new Command();
 program
@@ -21,6 +22,7 @@ registerDaemon(program);
 registerSearch(program);
 registerReview(program);
 registerTeam(program);
+registerUninstall(program);
 
 program.parseAsync().catch((e) => {
   console.error('[remembug] error:', e instanceof Error ? e.message : e);
